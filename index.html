@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c34">
+  <title>Riscontro · Ricerca di notizie giudiziarie</title>
+  <link rel="icon" href="./static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./static/styles.css">
+  <script src="./static/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20zM14 3.5v5h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13.5 4-4M9 15.5l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m3 0 1-1a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4 8-4ZM4 12l8 4 8-4M4 16l8 4 8-4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="Riscontro, pagina iniziale"><span class="brand-mark"><svg><use href="#i-search"/></svg></span>Riscontro<span class="brand-period">.</span></a>
+      <button class="text-button guide-trigger" type="button"><svg class="icon"><use href="#i-info"/></svg><span>Come funziona</span></button>
+    </div>
+  </header>
+
+  <main class="shell main-shell">
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-photo"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> RASSEGNA GIUDIZIARIA</p>
+        <h1 id="main-title">Notizie giudiziarie,<br><em>fonti alla mano.</em></h1>
+        <p class="hero-description">Cerca un personaggio pubblico e consulta i casi riportati da fonti italiane e internazionali.</p>
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="Cerca un personaggio pubblico">
+      <form id="search-form">
+        <label for="person-name">Nome del personaggio</label>
+        <div class="search-row">
+          <div class="field"><svg class="icon"><use href="#i-search"/></svg><input id="person-name" name="nome" placeholder="Inserisci nome e cognome" maxlength="100" required spellcheck="false" autocomplete="off"></div>
+          <button type="submit" class="primary-button">Cerca notizie <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </form>
+      <div class="search-meta">
+        <div class="examples"><span>Prova con</span><button type="button" class="example">Elizabeth Holmes</button><button type="button" class="example">Bill Cosby</button><button type="button" class="example">Al Capone</button></div>
+        <span class="international"><svg class="icon"><use href="#i-globe"/></svg> Fonti internazionali</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section id="results" class="results" aria-labelledby="results-title" aria-busy="false">
+        <div class="section-title"><h2 id="results-title" tabindex="-1">Risultati</h2><span id="results-count"></span></div>
+        <p class="visually-hidden" id="announcement" role="status" aria-live="polite"></p>
+        <div id="results-body">
+          <div class="empty-card">
+            <div class="empty-icon"><svg class="icon"><use href="#i-document"/></svg></div>
+            <h3>Inizia da un nome</h3>
+            <p>Qui troverai le notizie, gli esiti documentati e i link agli articoli originali.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="guide-card" aria-labelledby="guide-title">
+        <div class="guide-heading"><span class="guide-icon"><svg class="icon"><use href="#i-layers"/></svg></span><h2 id="guide-title">Come leggere i risultati</h2></div>
+        <ul class="guide-list">
+          <li><svg class="icon"><use href="#i-person"/></svg><div><strong>Identità</strong><p>In caso di omonimia, scegli il profilo corretto.</p></div></li>
+          <li><svg class="icon"><use href="#i-calendar"/></svg><div><strong>Esiti e date</strong><p>Controlla lo stato riportato e la data della fonte.</p></div></li>
+          <li><svg class="icon"><use href="#i-link"/></svg><div><strong>Fonti originali</strong><p>Apri gli articoli per leggere il contesto completo.</p></div></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><span>Riscontro</span><span>Ricerca personale nelle notizie pubbliche</span></div></footer>
+
+  <dialog id="guide-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close"><button type="submit" class="icon-button" aria-label="Chiudi"><svg class="icon"><use href="#i-close"/></svg></button></form>
+      <h2 id="dialog-title">Come funziona Riscontro</h2>
+      <p>Inserisci il nome di un personaggio pubblico. L’app consulta l’indice di Wikipedia per trovare il profilo e cerca notizie online a ogni richiesta.</p>
+      <p>Le schede riportano lo stato descritto dalla fonte e la sua data di pubblicazione, se disponibile. Un titolo può riferirsi a un singolo capo d’accusa. Apri la fonte per verificare il caso e il suo contesto.</p>
+      <p>La ricerca copre le fonti pubbliche indicizzate. La copertura varia per Paese, lingua e periodo.</p>
+    </div>
+  </dialog>
+  <dialog id="report-dialog" aria-labelledby="report-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close"><button type="submit" class="icon-button" aria-label="Chiudi"><svg class="icon"><use href="#i-close"/></svg></button></form>
+      <h2 id="report-title">Segnala un problema</h2>
+      <p id="report-source"></p>
+      <form id="report-form">
+        <label for="report-reason">Motivo</label>
+        <select id="report-reason"><option>Scambio di persona</option><option>Esito o data da verificare</option><option>Fonte o collegamento errato</option><option>Altro</option></select>
+        <label for="report-note">Dettagli facoltativi</label>
+        <textarea id="report-note" rows="3" maxlength="500" placeholder="Aggiungi una nota"></textarea>
+        <p class="form-note">La segnalazione si salva in questo browser e nasconde la scheda nella tua vista.</p>
+        <button class="primary-button" type="submit">Salva segnalazione</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
